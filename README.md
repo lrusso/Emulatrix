@@ -4,8 +4,6 @@ Emulator with mobile compatibility designed for running in pure JavaScript pre-E
 
 Simply open the link below, click the red icon, and select a ROM file in `BIN`, `SMD`, `MD`, `32X`, `NES`, `SMC`, `SFC`, `SRM`, `GB`, `GBC`, `GBA` or `ZIP` format from your computer; it will be loaded and booted automatically.
 
-![alt screenshot](https://raw.githubusercontent.com/lrusso/Emulatrix/master/README.png)
-
 ## Website:
 
 https://www.emulatrix.com
