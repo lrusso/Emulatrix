@@ -258,14 +258,14 @@
         }
 
         function restoreBackgroundElements() {
-          for (var i = 0; i < backgroundElements.length; i++) {
-            if (backgroundElements[i]) {
-              if (backgroundTabIndexes[i] === null) {
-                backgroundElements[i].removeAttribute("tabindex")
+          for (var j = 0; j < backgroundElements.length; j++) {
+            if (backgroundElements[j]) {
+              if (backgroundTabIndexes[j] === null) {
+                backgroundElements[j].removeAttribute("tabindex")
               } else {
-                backgroundElements[i].setAttribute(
+                backgroundElements[j].setAttribute(
                   "tabindex",
-                  backgroundTabIndexes[i]
+                  backgroundTabIndexes[j]
                 )
               }
             }

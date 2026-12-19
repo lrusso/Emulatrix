@@ -49,7 +49,9 @@
         // each letter is drawn and painted on its own, then placed over the previous ones,
         // so the white only fills real letter faces and later letters cover earlier shadows
         for (var c = 0; c < text.length; c++) {
-          if (text.charAt(c) === " ") continue
+          if (text.charAt(c) === " ") {
+            continue
+          }
           var offset = Math.round(tmpContext.measureText(text.substring(0, c)).width)
           tmpContext.drawImage(
             letterCanvas(text.charAt(c), fontSize, textHeight * 2),
@@ -133,12 +135,15 @@
         var outside = new Uint8Array(total)
         var stack = new Int32Array(total)
         var count = 0
-        var i, x, y
+        var i
+        var x
+        var y
 
         function visit(index) {
           if (!outside[index] && data[index * 4 + 3] === 0) {
             outside[index] = 1
-            stack[count++] = index
+            stack[count] = index
+            count = count + 1
           }
         }
 
@@ -151,18 +156,29 @@
           visit(y * width + width - 1)
         }
         while (count > 0) {
-          i = stack[--count]
+          count = count - 1
+          i = stack[count]
           x = i % width
           y = (i - x) / width
-          if (x > 0) visit(i - 1)
-          if (x < width - 1) visit(i + 1)
-          if (y > 0) visit(i - width)
-          if (y < height - 1) visit(i + width)
+          if (x > 0) {
+            visit(i - 1)
+          }
+          if (x < width - 1) {
+            visit(i + 1)
+          }
+          if (y > 0) {
+            visit(i - width)
+          }
+          if (y < height - 1) {
+            visit(i + width)
+          }
         }
 
         var border = new Uint8Array(total)
         for (i = 0; i < total; i++) {
-          if (!outside[i]) continue
+          if (!outside[i]) {
+            continue
+          }
           x = i % width
           y = (i - x) / width
           for (var dy = -1; dy <= 1; dy++) {
@@ -175,9 +191,13 @@
         }
 
         for (i = 0; i < total; i++) {
-          if (outside[i] || border[i]) continue
+          if (outside[i] || border[i]) {
+            continue
+          }
           var alpha = data[i * 4 + 3]
-          if (alpha === 255) continue
+          if (alpha === 255) {
+            continue
+          }
           var opacity = alpha / 255
           data[i * 4] = Math.round(
             data[i * 4] * opacity + FACE_COLOR[0] * (1 - opacity)
