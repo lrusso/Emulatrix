@@ -14,6 +14,7 @@ var filesToCache = [
   "Emulatrix_Nintendo.js",
   "Emulatrix_SuperNintendo.js",
   "index.html",
+  "privacy.html",
 ]
 
 var staticCacheName = "emulatrix-v2"

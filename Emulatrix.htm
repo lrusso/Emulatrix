@@ -27,6 +27,8 @@
       .controls_title{display:block;height:60px;margin:0 auto 10px auto;padding:0 25px}
 
       .label_dos{margin-top:10px}
+      .label_privacy{position:fixed;left:10px;bottom:10px;color:#fff;text-shadow:0 0 3px #000000,0 0 7px #000000;text-decoration:none;outline:0}
+      .label_privacy:focus{outline:1px solid #fff}
       .label_mobile_controls{position:fixed;right:10px;bottom:10px;color:#fff;text-shadow:0 0 3px #000000,0 0 7px #000000;display:none}
 
       .upload{position:fixed;left:0;right:0;bottom:10px;background-color:transparent;border:0;padding:0;margin:0;outline:0;width:64px;height:64px;margin:0 auto;cursor:pointer;display:block;filter:drop-shadow(2px 2px 2px #000)}
@@ -151,6 +153,7 @@
           />
         </svg>
       </button>
+      <a class="label_privacy" href="./privacy.html" target="_blank"></a>
       <div class="label_mobile_controls"></div>
       <input type="file">
     </div>
@@ -165,6 +168,7 @@
       var labelEmail = null
       var labelMAME = null
       var labelDOS = null
+      var labelPrivacy = null
       var labelMobileControls = null
       var inputUpload = null
       var buttonUpload = null
@@ -186,6 +190,7 @@
           sound_text: "SOUND",
           load_text: "LOAD",
           save_text: "SAVE",
+          data_privacy: "Data Privacy",
           mobile_controls_hidden: "MOBILE CONTROLS HIDDEN",
           error_title: "MESSAGE",
           error_message:
@@ -204,6 +209,7 @@
           sound_text: "SONIDO",
           load_text: "CARGAR",
           save_text: "GUARDAR",
+          data_privacy: "Privacidad de datos",
           mobile_controls_hidden: "CONTROLES T\xC1CTILES DESACTIVADOS",
           error_title: "MENSAJE",
           error_message:
@@ -222,7 +228,12 @@
       function alertCustom(title, message, accept) {
         var backgroundEmail = document.querySelector(".contact")
         var backgroundUpload = document.querySelector(".upload")
-        var backgroundElements = [backgroundEmail, backgroundUpload]
+        var backgroundPrivacy = document.querySelector(".label_privacy")
+        var backgroundElements = [
+          backgroundEmail,
+          backgroundUpload,
+          backgroundPrivacy,
+        ]
         var backgroundTabIndexes = []
 
         for (var i = 0; i < backgroundElements.length; i++) {
@@ -858,6 +869,7 @@
           labelEmail = document.querySelector(".contact")
           labelMAME = document.querySelector(".label_mame")
           labelDOS = document.querySelector(".label_dos")
+          labelPrivacy = document.querySelector(".label_privacy")
           labelMobileControls = document.querySelector(".label_mobile_controls")
           buttonUpload = document.querySelector(".upload")
           inputUpload = document.getElementsByTagName("input")[0]
@@ -870,6 +882,7 @@
           labelHowToMobile.innerText = t("how_to_mobile")
           labelMAME.innerText = t("insert_coin")
           labelDOS.innerText = t("keyboard_and_mouse")
+          labelPrivacy.innerText = t("data_privacy")
           labelMobileControls.innerText = t("mobile_controls_hidden")
 
           labelEmail.href = atob("bWFpbHRvOmluZm9AZW11bGF0cml4LmNvbQ==")
@@ -897,6 +910,21 @@
               labelHowToDesktop.style.display = "none"
             })
           }
+
+          labelPrivacy.addEventListener("click", function (event) {
+            event.preventDefault()
+
+            // the installed app has no browser buttons, so the privacy policy
+            // shows its own go back button
+            var isWebApp = window.matchMedia(
+              "(display-mode: fullscreen), (display-mode: standalone)"
+            ).matches
+
+            window.open(
+              isWebApp ? "./privacy.html?mode=webapp" : "./privacy.html",
+              "_blank"
+            )
+          })
 
           buttonUpload.addEventListener("click", function () {
             inputUpload.click()
