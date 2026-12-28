@@ -358,8 +358,21 @@
       }
 
       function getBooleanSetting(settingName) {
+        var name = "emulatrix" + settingName
+
+        // using the local storage first
         try {
-          var name = "emulatrix" + settingName
+          var storedValue = window.localStorage.getItem(name)
+
+          if (storedValue !== null) {
+            return storedValue === "true"
+          }
+        } catch (err) {
+          //
+        }
+
+        // using the cookies as a fallback
+        try {
           var nameEQ = name + "="
           var ca = document.cookie.split(";")
           for (var i = 0; i < ca.length; i++) {
@@ -383,9 +396,20 @@
       }
 
       function setBooleanSetting(settingName, settingValue) {
+        var name = "emulatrix" + settingName
+        var value = String(settingValue)
+
+        // using the local storage first
         try {
-          var name = "emulatrix" + settingName
-          var value = String(settingValue)
+          window.localStorage.setItem(name, value)
+
+          return
+        } catch (err) {
+          //
+        }
+
+        // using the cookies as a fallback
+        try {
           var days = 999
           var expires = ""
           if (days) {
