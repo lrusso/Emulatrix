@@ -44,80 +44,85 @@
         }
       }
     </script>
-    <div class="privacytext">
-      <b>Privacy Policy</b><br>
-      <br>
-      Released on Dec 28, 2026<br>
-      Last updated on Dec 28, 2026<br>
-      <br>
-      I, Leonardo Javier Russo, regard your information as significant and release
-      this Privacy Statement to inform you how your information is handled.<br>
-      <br>
-      This Privacy Statement applies to the following Apps and their services:<br>
-      <br>
-      - Emulatrix<br>
-      <br>
-      This does not apply to any product or service that does not link to this
-      statement or that has its own privacy statement.<br>
-      <br>
-      1 - Collecting information<br>
-      <br>
-      a. Personal Information.<br>
-      <br>
-      I do not collect Personal Information. "Personal Information" is information
-      that identifies you or another person, such as your first name and last name,
-      physical addresses, email addresses, telephone, fax, camera, microphone, GPS,
-      or any information stored within your device.<br>
-      <br>
-      b. Non-personal Information.<br>
-      <br>
-      I do not collect your non-personal information when you are using the mentioned
-      Apps or visiting my Website, including your device information, operating
-      system and logs.<br>
-      <br>
-      c. Information you provide.<br>
-      <br>
-      I do not collect your information when you communicate with me.<br>
-      <br>
-      d. Cookies and local storage.<br>
-      <br>
-      Emulatrix uses the local storage of your browser only to remember your sound
-      and mobile controls preferences. If the local storage is not available, cookies
-      are used instead.<br>
-      <br>
-      How I Use Information<br>
-      <br>
-      a. Personal Information.<br>
-      <br>
-      I do not store Personal Information and therefore I do not disclose your
-      Personal Information.<br>
-      <br>
-      b. Non-Personal Information.<br>
-      <br>
-      I do not sell, trade, or otherwise transfer to outside parties your
-      information. I do not combine Non-Personal Information with Personal
-      Information (such as combining your name with your unique User Device
-      number).<br>
-      <br>
-      Contact Me<br>
-      <br>
-      If you have any questions or comments about this Policy or our privacy
-      practices, or to report any violations of the Policy or abuse of the mentioned
-      Apps or the Website, please contact me at
-      <script>
-        document.write(atob("aW5mb0BlbXVsYXRyaXguY29t") + ".")
-      </script>
-      <br>
-      <br>
-      Changes<br>
-      <br>
-      This Privacy Policy may change from time to time, which will not reduce your
-      rights under this Privacy Policy. I will post any privacy policy changes on
-      this page, so please review it periodically. If you do not agree to any
-      modifications to this Policy, you should immediately stop all use of all the
-      Services. Your continued use of the mentioned Apps following the posting of any
-      modifications to this Policy will constitute your acceptance of the revised
-      Policy.<br>
-    </div>
+    <div class="privacytext" id="privacytext"></div>
+    <script>
+      var APP_STRINGS = {
+        en: {
+          title: "Privacy Policy",
+          text: [
+            "<b>Privacy Policy</b>",
+            "Released on Dec 28, 2026<br>Last updated on Dec 30, 2026",
+            "I, Leonardo Javier Russo, regard your information as significant and release this Privacy Statement to inform you how your information is handled.",
+            "This Privacy Statement applies to the following Apps and their services:",
+            "- Emulatrix",
+            "This does not apply to any product or service that does not link to this statement or that has its own privacy statement.",
+            "1 - Collecting information",
+            "a. Personal Information.",
+            'I do not collect Personal Information. "Personal Information" is information that identifies you or another person, such as your first name and last name, physical addresses, email addresses, telephone, fax, camera, microphone, GPS, or any information stored within your device.',
+            "b. Non-personal Information.",
+            "I do not collect your non-personal information when you are using the mentioned Apps or visiting my Website, including your device information, operating system and logs.",
+            "c. Information you provide.",
+            "I do not collect your information when you communicate with me.",
+            "d. Cookies and local storage.",
+            "Emulatrix uses the local storage of your browser only to remember your sound and mobile controls preferences. If the local storage is not available, cookies are used instead.",
+            "How I Use Information",
+            "a. Personal Information.",
+            "I do not store Personal Information and therefore I do not disclose your Personal Information.",
+            "b. Non-Personal Information.",
+            "I do not sell, trade, or otherwise transfer to outside parties your information. I do not combine Non-Personal Information with Personal Information (such as combining your name with your unique User Device number).",
+            "Contact Me",
+            "If you have any questions or comments about this Policy or our privacy practices, or to report any violations of the Policy or abuse of the mentioned Apps or the Website, please contact me at " +
+              atob("aW5mb0BlbXVsYXRyaXguY29t") +
+              ".",
+            "Changes",
+            "This Privacy Policy may change from time to time, which will not reduce your rights under this Privacy Policy. I will post any privacy policy changes on this page, so please review it periodically. If you do not agree to any modifications to this Policy, you should immediately stop all use of all the Services. Your continued use of the mentioned Apps following the posting of any modifications to this Policy will constitute your acceptance of the revised Policy.",
+          ],
+        },
+        es: {
+          title: "Pol\xEDtica de privacidad",
+          text: [
+            "<b>Pol\xEDtica de privacidad</b>",
+            "Publicada el 28 de diciembre de 2026<br>\xDAltima actualizaci\xF3n: 30 de diciembre de 2026",
+            "Yo, Leonardo Javier Russo, considero importante tu informaci\xF3n y publico esta Declaraci\xF3n de Privacidad para informarte c\xF3mo se maneja.",
+            "Esta Declaraci\xF3n de Privacidad se aplica a las siguientes Apps y a sus servicios:",
+            "- Emulatrix",
+            "No se aplica a ning\xFAn producto o servicio que no incluya un enlace a esta declaraci\xF3n o que tenga su propia declaraci\xF3n de privacidad.",
+            "1 - Recopilaci\xF3n de informaci\xF3n",
+            "a. Informaci\xF3n personal.",
+            'No recopilo Informaci\xF3n Personal. La "Informaci\xF3n Personal" es la que te identifica a ti o a otra persona, como el nombre y apellido, direcciones f\xEDsicas, direcciones de correo electr\xF3nico, tel\xE9fono, fax, c\xE1mara, micr\xF3fono, GPS o cualquier informaci\xF3n almacenada en tu dispositivo.',
+            "b. Informaci\xF3n no personal.",
+            "No recopilo tu informaci\xF3n no personal cuando usas las Apps mencionadas o visitas mi Sitio Web, incluida la informaci\xF3n de tu dispositivo, del sistema operativo y de los registros.",
+            "c. Informaci\xF3n que proporcionas.",
+            "No recopilo tu informaci\xF3n cuando te comunicas conmigo.",
+            "d. Cookies y almacenamiento local.",
+            "Emulatrix usa el almacenamiento local de tu navegador solo para recordar tus preferencias de sonido y de controles t\xE1ctiles. Si el almacenamiento local no est\xE1 disponible, se usan cookies en su lugar.",
+            "C\xF3mo uso la informaci\xF3n",
+            "a. Informaci\xF3n personal.",
+            "No almaceno Informaci\xF3n Personal y, por lo tanto, no divulgo tu Informaci\xF3n Personal.",
+            "b. Informaci\xF3n no personal.",
+            "No vendo, intercambio ni transfiero de ninguna otra forma tu informaci\xF3n a terceros. No combino Informaci\xF3n No Personal con Informaci\xF3n Personal (como combinar tu nombre con el n\xFAmero \xFAnico de tu dispositivo).",
+            "Contacto",
+            "Si tienes preguntas o comentarios sobre esta Pol\xEDtica o sobre nuestras pr\xE1cticas de privacidad, o quieres denunciar una violaci\xF3n de la Pol\xEDtica o un abuso de las Apps mencionadas o del Sitio Web, escr\xEDbeme a " +
+              atob("aW5mb0BlbXVsYXRyaXguY29t") +
+              ".",
+            "Cambios",
+            "Esta Pol\xEDtica de Privacidad puede cambiar de vez en cuando, lo que no reducir\xE1 los derechos que te otorga. Publicar\xE9 cualquier cambio en esta p\xE1gina, as\xED que rev\xEDsala peri\xF3dicamente. Si no est\xE1s de acuerdo con alguna modificaci\xF3n de esta Pol\xEDtica, debes dejar de usar de inmediato todos los Servicios. Si sigues usando las Apps mencionadas despu\xE9s de que se publique una modificaci\xF3n de esta Pol\xEDtica, se entender\xE1 que aceptas la Pol\xEDtica modificada.",
+          ],
+        },
+      }
+
+      // GETTING THE USER LANGUAGE
+      var USER_LANG = window.navigator.language.substring(0, 2).toLowerCase()
+      var GET_APP_STRING = APP_STRINGS[USER_LANG] || APP_STRINGS["en"]
+
+      function t(stringName) {
+        return GET_APP_STRING[stringName] || ""
+      }
+
+      // SHOWING THE TEXT IN THE USER LANGUAGE
+      document.documentElement.lang = APP_STRINGS[USER_LANG] ? USER_LANG : "en"
+      document.title = t("title")
+      document.getElementById("privacytext").innerHTML = t("text").join("<br><br>")
+    </script>
   </body>
 </html>
